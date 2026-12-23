@@ -50,6 +50,22 @@ Google Gemini, `gemini-3.1-flash-lite`. It reads PDFs directly and returns JSON 
 
 Gemini reads and interprets, while the code does the calculations and makes the decision. Unclear or failed cases go to manual review. Responses are cached so that an interrupted run can resume.
 
+## Pipeline Diagram
+
+```mermaid
+flowchart TD
+    CSV[claims.csv] --> APP[expense_app.py]
+    PDF[documents/*.pdf] --> EXT[Gemini: extract invoice data]
+    APP --> EXT
+    EXT --> DUP[Code: find duplicates]
+    DUP --> CLS[Gemini: classify claim]
+    POL[policy.md] --> CLS
+    CLS --> DEC[Code: apply rules]
+    DEC --> OUT[results.csv]
+    EXT <-.-> CACHE[(cache)]
+    CLS <-.-> CACHE
+```
+
 ## What I would improve with more time
 
 
