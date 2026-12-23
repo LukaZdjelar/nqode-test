@@ -28,7 +28,7 @@ You need Python 3.10 or newer and your own Gemini API key (step 3).
 4. Run the app:
 
    ```
-   python expense_app.py claims.csv documents
+   python expense_app.py
    ```
 
 On macOS or Linux, use `python3` instead of `python`.
@@ -39,7 +39,7 @@ The output is `results.csv` with the columns `id, category, amount_eur, decision
 
 ## AI model
 
-Google Gemini, `gemini-3.1-flash-lite`. Gemini was a project requirement. It reads PDFs directly and returns JSON that follows a set schema. The lighter model was chosen for speed on simple invoices. You can change it with `GEMINI_MODEL`.
+Google Gemini, `gemini-3.1-flash-lite`. It reads PDFs directly and returns JSON that follows a set schema. The lighter model was chosen for speed on simple invoices. You can change it with `GEMINI_MODEL`.
 
 ## How results are produced
 
@@ -54,3 +54,4 @@ Gemini reads and interprets, while the code does the calculations and makes the 
 
 
 - Process invoices in parallel, within the API rate limits.
+- Handle other currencies
