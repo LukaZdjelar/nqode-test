@@ -50,6 +50,16 @@ Google Gemini, `gemini-3.1-flash-lite`. It reads PDFs directly and returns JSON 
 
 Gemini reads and interprets, while the code does the calculations and makes the decision. Unclear or failed cases go to manual review. Responses are cached so that an interrupted run can resume.
 
+## High-level solution diagram
+
+```mermaid
+flowchart LR
+    IN["Inputs<br>claims, invoices, policy"] --> APP["Expense approver<br>command line app"]
+    APP <--> AI["Google Gemini<br>reads and classifies"]
+    APP --> OUT["results.csv<br>decision and reasoning"]
+    OUT --> REV["Reviewer<br>checks MANUAL_REVIEW claims"]
+```
+
 ## Pipeline Diagram
 
 ```mermaid
